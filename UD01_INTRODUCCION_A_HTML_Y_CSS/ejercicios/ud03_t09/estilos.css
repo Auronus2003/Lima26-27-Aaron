@@ -1,0 +1,36 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+}
+
+section{
+    height: 100vh;
+}
+
+.parallax{
+    background-image: url(https://picsum.photos/1920/760);
+
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.corte{
+    background: linear-gradient(125deg rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+}
+
+.fondo 1{
+    background-image: url(https://picsum.photos/1920/760);
+}
+
+.fondo 2{
+    background-image: url(https://picsum.photos/1920/761);
+}
+
+.fondo 3{
+    background-image: url(https://picsum.photos/1920/762);
+}
