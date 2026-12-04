@@ -24,6 +24,7 @@ body {
 /* TARJETA DE PRODUCTO */
 
 .producto {
+    position: relative;
     width: 360px;
     height: 600px;
     margin: calc((100vh - 670px) / 2) auto 0;
@@ -96,36 +97,7 @@ body {
     font-weight: bold;
 }
 
-/* BOTONES EN EL LATERAL EXTERIOR DERECHO DE LA TARJETA */
-
 .acciones {
     position: absolute;
-    top: 0;
-    left: 100%;          /* justo en el borde derecho de la tarjeta... */
-    margin-left: 20px;   /* ...y separados 20px hacia fuera */
-
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.acciones button {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-
-    border: none;
-    border-radius: 50%;
-    background: white;
-    color: #34445a;
-    font-size: 18px;
-    cursor: pointer;
-
-    box-shadow: 0 4px 14px #00000026;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.acciones button:hover {
-    background: #2864a8;
-    color: white;
+        
 }
