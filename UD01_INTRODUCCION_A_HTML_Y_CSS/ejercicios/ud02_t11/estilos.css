@@ -1,0 +1,32 @@
+nav{
+    display: flex;
+    justify-content: center;
+    padding-bottom: 20px;
+    background-color: gray;
+    flex-direction: row;
+}
+
+ul {
+    display: flex;
+    list-style-type: none;
+    border: 1px solid black;
+    width: 200px;
+}
+
+li {
+    display: block;
+    flex: 1;
+    border: 1px solid black;
+    background-color: dodgerblue;
+    align-items: flex-start;
+}
+
+a{
+    display: block;
+    align-items: center;
+    text-align: center;
+}
+
+.nav1{
+    align-items: flex-start;
+}
