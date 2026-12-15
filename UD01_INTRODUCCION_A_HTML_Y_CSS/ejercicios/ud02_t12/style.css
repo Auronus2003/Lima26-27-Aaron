@@ -24,6 +24,12 @@ img{
     object-fit: cover;
 }
 
+figure:hover img{
+    transform: scale(1.1);
+    transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition-duration: 5s;
+}
+
 figure:hover figcaption{
     background-color: rgba(0, 0, 0, 0.5);}
 
