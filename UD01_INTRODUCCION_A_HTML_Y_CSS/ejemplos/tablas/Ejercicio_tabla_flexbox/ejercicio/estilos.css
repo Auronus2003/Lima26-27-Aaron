@@ -1,0 +1,136 @@
+/* ==========================================================
+   EJERCICIO: Clasificación de liga con Flexbox
+   Solo se puede editar este archivo (el HTML ya está hecho).
+
+   Reglas:
+   - Prohibido usar <table>, float, grid o position para colocar las columnas.
+   - Los colores y medidas que se repitan deben ir en variables en :root.
+   ========================================================== */
+
+
+/* ---------- Base (ya hecho) ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  text-align: center;
+}
+
+
+/* ---------- Variables ---------- */
+:root {
+  /* TODO: define aquí los colores y medidas que vayas a reutilizar
+     (color de cabecera, fila par, hover, verde, rojo, ancho máximo...) */
+  --color-texto: #1d2433;
+  --color-cabecera: #1f2a44;
+  --color-borde: #d5d9e2;
+  --color-fila-par: #f3f5f9;
+  --color-hover: #e2ebff;
+  --color-champions: #2e9e5b;
+  --color-descenso: #d64545;
+  --ancho-tabla: 700px;
+  --radio: 10px;
+}
+
+
+/* ---------- 1. Contenedor de la tabla ---------- */
+.tabla {
+  /* TODO: display flex en columna (las filas se apilan una debajo de otra)
+     TODO: ancho máximo de 700px y centrada
+     TODO: borde, border-radius y overflow: hidden */
+  display: flexbox;
+  max-width: 700px;
+  text-align: center;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+
+/* ---------- 2. Filas ---------- */
+.fila {
+  /* TODO: display flex (las celdas van en horizontal) y align-items: center
+     PISTA: reserva un border-left de 5px transparente en TODAS las filas
+     para que luego la franja de color no descoloque las columnas */
+  display: flex;
+  align-items: center;
+  border-left: 5px transparent;
+}
+
+
+/* ---------- 3 y 4. Celdas y anchos de columna ---------- */
+.celda {
+  /* TODO: la celda también es flex; centra su contenido con justify-content
+     TODO: un poco de padding */
+  display: flex;
+  justify-content: center;
+  padding: 13px;
+}
+
+.pos {
+  /* TODO: 60px fijos (flex: 0 0 60px) */
+  flex: 0 0 60px;
+
+}
+
+.equipo {
+  /* TODO: ocupa todo el espacio sobrante (flex: 1)
+     TODO: el texto va alineado a la izquierda */
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.num {
+  /* TODO: 50px fijos */
+  flex: 0 0 50px;
+}
+
+.puntos {
+  /* TODO: 70px fijos y en negrita */
+  flex: 0 0 70px;
+  font-weight: bold;
+}
+
+
+/* ---------- 5. Cabecera ---------- */
+.cabecera {
+  /* TODO: fondo oscuro, texto blanco, negrita y mayúsculas */
+  background-color: var(--color-cabecera);
+  color: var(--color-borde);
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+
+/* ---------- 6. Filas alternas ---------- */
+/* TODO: fondo distinto para las filas pares con :nth-child(even) */
+.fila:nth-child(even) {
+  background-color: var(--color-fila-par);
+}
+
+/* ---------- 7. Zonas de la clasificación ---------- */
+.champions {
+  /* TODO: franja izquierda verde (cambia el color del border-left) */
+  border-left: 4px solid var(--color-champions);
+}
+
+.descenso {
+  /* TODO: franja izquierda roja */
+  border-left: 4px solid var(--color-descenso);
+}
+
+
+/* ---------- 8. Hover ---------- */
+/* TODO: al pasar el ratón por una fila de datos cambia su fondo.
+   OJO: la cabecera no debe cambiar. Mira :not() */
+.fila:hover:not(.cabecera) {
+  background-color: var(--color-hover);
+}

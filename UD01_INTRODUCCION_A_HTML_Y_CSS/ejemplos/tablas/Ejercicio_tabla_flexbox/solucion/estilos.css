@@ -1,0 +1,134 @@
+/* ==========================================================
+   SOLUCIÓN: Clasificación de liga con Flexbox
+   ========================================================== */
+
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--color-texto);
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  text-align: center;
+}
+
+
+/* ---------- Variables ---------- */
+:root {
+  --color-texto: #1d2433;
+  --color-cabecera: #1f2a44;
+  --color-borde: #d5d9e2;
+  --color-fila-par: #f3f5f9;
+  --color-hover: #e2ebff;
+  --color-champions: #2e9e5b;
+  --color-descenso: #d64545;
+  --ancho-tabla: 700px;
+  --radio: 10px;
+}
+
+
+/* ---------- 1. Contenedor de la tabla ---------- */
+.tabla {
+  display: flexbox;
+  flex-direction: column;       /* las filas se apilan en vertical */
+  max-width: var(--ancho-tabla);
+  margin: 0 auto;               /* centrada */
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;             /* recorta las esquinas de las filas */
+}
+
+
+/* ---------- 2. Filas ---------- */
+.fila {
+  display: flex;                /* las celdas se colocan en horizontal */
+  align-items: center;
+  border-left: 5px solid transparent;  /* hueco para la franja de color */
+}
+
+.fila + .fila {
+  border-top: 1px solid var(--color-borde);
+}
+
+
+/* ---------- 3 y 4. Celdas y anchos de columna ---------- */
+.celda {
+  display: flex;                /* la celda también es flex para alinear su contenido */
+  align-items: center;
+  justify-content: center;      /* números centrados */
+  padding: 0.75rem 0.5rem;
+}
+
+.pos {
+  flex: 0 0 60px;               /* no crece, no encoge, base 60px */
+}
+
+.equipo {
+  flex: 1;                      /* ocupa todo el espacio sobrante */
+  justify-content: flex-start;  /* texto a la izquierda */
+}
+
+.num {
+  flex: 0 0 50px;
+}
+
+.puntos {
+  flex: 0 0 70px;
+  font-weight: bold;
+}
+
+
+/* ---------- 5. Cabecera ---------- */
+.cabecera {
+  background: var(--color-cabecera);
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+
+/* ---------- 6. Filas alternas ---------- */
+.fila:nth-child(even) {
+  background: var(--color-fila-par);
+}
+
+
+/* ---------- 7. Zonas de la clasificación ---------- */
+.champions {
+  border-left-color: var(--color-champions);
+}
+
+.descenso {
+  border-left-color: var(--color-descenso);
+}
+
+
+/* ---------- 8. Hover ---------- */
+.fila:not(.cabecera):hover {
+  background: var(--color-hover);
+}
+
+
+/* ---------- Parte 3: responsive ---------- */
+@media (max-width: 500px) {
+  body {
+    padding: 1rem 0.5rem;
+  }
+
+  .tabla {
+    max-width: 100%;
+  }
+
+  .detalle {
+    display: none;              /* oculta G, E y P */
+  }
+}
